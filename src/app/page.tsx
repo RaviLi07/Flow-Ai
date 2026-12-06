@@ -1,115 +1,134 @@
-import {
-  FileText,
-  ShoppingCart,
-  Package,
-  Building2,
-  CheckSquare,
-  BarChart3,
-  Receipt,
-  Sparkles,
-} from "lucide-react";
+"use client";
 
-const MODULES = [
+import * as React from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowRight } from "lucide-react";
+import { useAuth } from "@/components/layout/AuthProvider";
+
+const CAPABILITIES = [
   {
-    name: "Requisitions",
-    description: "Create, submit, and route purchase requisitions against department budgets.",
-    icon: FileText,
+    index: "01",
+    title: "Requisitions & Multi-Step Approvals",
+    summary:
+      "Validate department budgets automatically on submit and route spend thresholds through role-based approval chains.",
   },
   {
-    name: "RFQs & Quotations",
-    description: "Publish requests for quotation, compare supplier bids, and award contracts.",
-    icon: ShoppingCart,
+    index: "02",
+    title: "RFQs, Weighted Scoring & Purchase Orders",
+    summary:
+      "Publish RFQs to verified vendors, compare quotations across price, delivery, and quality, and issue PDF purchase orders.",
   },
   {
-    name: "Purchase Orders",
-    description: "Issue, revise, track acknowledgements, and export formal PO documents.",
-    icon: Receipt,
+    index: "03",
+    title: "Warehouse Inventory & Goods Receipts",
+    summary:
+      "Post GRNs directly into multi-warehouse stock ledgers, execute transfers, and act on low-stock reorder alerts.",
   },
   {
-    name: "Inventory & GRNs",
-    description: "Post goods receipt notes, manage warehouse stock levels, transfers, and reorder alerts.",
-    icon: Package,
-  },
-  {
-    name: "Suppliers",
-    description: "Onboard, verify compliance documents, and collaborate through the supplier portal.",
-    icon: Building2,
-  },
-  {
-    name: "Approvals",
-    description: "Multi-step approval workflows with role-based access control and audit trails.",
-    icon: CheckSquare,
-  },
-  {
-    name: "Analytics & Exports",
-    description: "Monitor spend, supplier performance, and generate Excel or PDF reports.",
-    icon: BarChart3,
-  },
-  {
-    name: "Procurement Copilot",
-    description: "Query procurement records, budgets, and three-way invoice matches in natural language.",
-    icon: Sparkles,
+    index: "04",
+    title: "Invoice OCR, 3-Way Match & Analytics",
+    summary:
+      "Parse supplier invoices, reconcile PO and GRN tolerances, hand off to ERP AP, and export Excel or PDF reports.",
   },
 ];
 
 export default function HomePage() {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  React.useEffect(() => {
+    if (!loading && user) {
+      router.replace("/dashboard");
+    }
+  }, [loading, user, router]);
+
   return (
-    <main className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-sm font-semibold text-white">
-              PF
-            </div>
-            <div>
-              <p className="text-sm font-semibold tracking-tight text-slate-900">
-                ProcureFlow AI
-              </p>
-              <p className="text-xs text-slate-500">
-                Enterprise Procurement &amp; Inventory Platform
-              </p>
-            </div>
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <header className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-4">
+          <Link
+            href="/"
+            className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 dark:text-slate-100"
+          >
+            ProcureFlow AI
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
+            <a href="#capabilities" className="hover:text-slate-900 dark:hover:text-slate-100 whitespace-nowrap shrink-0">
+              Capabilities
+            </a>
+            <Link href="/login" className="hover:text-slate-900 dark:hover:text-slate-100 whitespace-nowrap shrink-0">
+              Sign In
+            </Link>
+            <Link href="/register" className="hover:text-slate-900 dark:hover:text-slate-100 whitespace-nowrap shrink-0">
+              Create Workspace
+            </Link>
+          </nav>
+
+          <div className="shrink-0">
+            <Link
+              href="/login"
+              className="inline-flex h-9 items-center gap-2 rounded-lg bg-indigo-700 px-4 text-sm font-medium text-white hover:bg-indigo-800 whitespace-nowrap shrink-0 transition-colors"
+            >
+              Open Workspace
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <span className="text-xs font-medium text-slate-500">
-            Next.js 15 App Router
-          </span>
         </div>
       </header>
 
-      <section className="mx-auto max-w-6xl px-6 py-12">
-        <div className="mb-10 max-w-2xl">
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-            ProcureFlow AI Workspace
-          </h1>
-          <p className="mt-3 text-base leading-relaxed text-slate-600">
-            The Next.js application shell is running. Your repository imported root
-            configuration files without the original <code className="rounded bg-slate-200/70 px-1.5 py-0.5 text-sm text-slate-800">src/</code> source
-            directory—restore your source files or build out any module below to continue.
+      <main className="mx-auto max-w-6xl px-6 py-16">
+        <section className="max-w-3xl">
+          <p className="text-xs font-medium text-indigo-700 dark:text-indigo-400">
+            Enterprise Procurement &amp; Inventory Platform
           </p>
-        </div>
+          <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-900 text-balance sm:text-5xl dark:text-slate-50">
+            From purchase requisition to three-way invoice match in one governed ledger
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-400">
+            Control multi-department budgets, evaluate competitive supplier bids, track warehouse
+            stock movements, and audit every procurement decision with nine-role access control.
+          </p>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {MODULES.map((mod) => {
-            const Icon = mod.icon;
-            return (
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              href="/login"
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-indigo-700 px-5 text-sm font-medium text-white hover:bg-indigo-800 whitespace-nowrap transition-colors"
+            >
+              Sign In or Claim Admin Workspace
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/register"
+              className="inline-flex h-10 items-center rounded-lg border border-slate-200 bg-white px-5 text-sm font-medium text-slate-800 hover:bg-slate-50 whitespace-nowrap dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+            >
+              Register New Organization
+            </Link>
+          </div>
+        </section>
+
+        <section id="capabilities" className="mt-16 border-t border-slate-200 pt-12 dark:border-slate-800">
+          <div className="grid gap-8 sm:grid-cols-2">
+            {CAPABILITIES.map((cap) => (
               <div
-                key={mod.name}
-                className="flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-slate-300"
+                key={cap.index}
+                className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
               >
-                <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
-                  <Icon className="h-4 w-4" />
-                </div>
-                <h2 className="text-sm font-semibold text-slate-900">
-                  {mod.name}
+                <p className="font-mono text-xs text-slate-400 dark:text-slate-500">
+                  {cap.index}.
+                </p>
+                <h2 className="mt-2 text-base font-semibold text-slate-900 dark:text-slate-100">
+                  {cap.title}
                 </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                  {mod.description}
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  {cap.summary}
                 </p>
               </div>
-            );
-          })}
-        </div>
-      </section>
-    </main>
+            ))}
+          </div>
+        </section>
+      </main>
+    </div>
   );
 }

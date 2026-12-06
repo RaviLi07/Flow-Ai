@@ -1,0 +1,41 @@
+{
+  "info": {
+    "name": "ProcureFlow AI API v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/health" }
+    },
+    {
+      "name": "Auth Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/auth/login",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"email\":\"admin@meridian.example\",\"password\":\"\"}" }
+      }
+    },
+    {
+      "name": "List Requisitions",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/requisitions",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+      }
+    },
+    {
+      "name": "Analytics Overview",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/analytics/overview",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+      }
+    }
+  ]
+}
